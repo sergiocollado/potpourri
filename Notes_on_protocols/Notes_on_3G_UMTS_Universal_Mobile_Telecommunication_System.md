@@ -11,6 +11,7 @@ The International Telecommunication Union (ITU) provides technical requirements.
 
 References:
  - https://www.3glteinfo.com/3g-tutorials-introduction-to-3g/
+ - https://www.electronics-notes.com/articles/connectivity/3g-umts/network-architecture.php
  - https://youtu.be/bq4GuLHShPY
  - https://youtu.be/dnPQySnSWN0
  - https://youtu.be/qNddSi0wugw
