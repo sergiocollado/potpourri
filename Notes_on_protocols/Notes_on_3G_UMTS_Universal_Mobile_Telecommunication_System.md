@@ -10,6 +10,7 @@ The International Telecommunication Union (ITU) provides technical requirements.
 ## Architectural evolution from 2G to 3G. 
 
 References:
+ - https://www.3glteinfo.com/3g-tutorials-introduction-to-3g/
  - https://youtu.be/bq4GuLHShPY
  - https://youtu.be/dnPQySnSWN0
  - https://youtu.be/qNddSi0wugw
