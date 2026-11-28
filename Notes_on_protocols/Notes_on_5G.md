@@ -324,6 +324,25 @@ How does a terminal attach itself to the 5G network? Or, in other words, what ha
 
 ​In 5G, the IP address is allocated by the SMF. ​There is the same general overall philosophy as in 4G, as tunnels are also established, but we can see that there are more messages exchanged in the procedures due to the separation between the SMF and the AMF. ​Finally, the UPF is controlled by the SMF according to the CUPS principle. 
 
+The registration method diagram: reference: https://www.youtube.com/watch?v=9gdKxnX6UmE
+
+```mermaid
+sequenceDiagram
+participant UE
+participant gNB
+participant AMF
+participant AUSF_UDM as AUSF / UDM
+UE->>gNB: RRC Setup
+UE->>AMF: Registration Request
+AMF->>AUSF_UDM: auth / profile
+AUSF_UDM-->>AMF: vectors / data
+AMF-->>UE: Authentication Request
+UE->>AMF: Authentication Response
+AMF-->>UE: Security Mode Command
+UE->>AMF: Security Mode Complete
+AMF-->>UE: Registration Accept
+UE->>AMF: Registration Complete
+```
 
 ## Security in 5G: Security network functions
 
