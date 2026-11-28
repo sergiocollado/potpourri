@@ -25,6 +25,7 @@ The 2G access network is the BTS (base station) and BSC (Base station control).
 
 The 3G access network is the RNS (Node B) and RNC (Radio Network Controller). The RNC has many more capabilities than the BSC. The RNS and RNC is knonw as Radio Network Subsystem, based on WCDMA radio technology. The combination of all the radio subsystems is known as UTRAN (Universal Mobile Terrestial Radio Acess Network). 
 
+
 The core network initially was the same as 2G, but later it evolved, the first version was known as Release 99 (R99), later it evolved further into Release 4, and Release 5. 
 
 ![2g_to_3g_architecture](https://github.com/sergiocollado/potpourri/blob/master/Notes_on_protocols/Images_mobile_communication/UMTS_architecture_2g_to_3g.PNG)
@@ -109,3 +110,33 @@ With 3G itt is introduced the PS PACKET SWITH CORE. In release 5 it is introduce
 ## 3G charging
 
  - reference: https://www.etsi.org/deliver/etsi_ts/132200_132299/132240/14.03.00_60/ts_132240v140300p.pdf
+
+
+
+# 3G protocols SS7 & SIGTRAN
+
+references: 
+ - https://www.linkedin.com/pulse/whatever-happened-ss7-telecommunications-james-j-dimmer-iii-asg9e
+ - https://www.p1sec.com/blog/core-network-the-backbone-of-mobile-communications
+ - https://www.patton.com/whitepapers/intro-to-ss7-tutorial/
+ - https://www.patton.com/whitepapers/intro_to_ss7_tutorial.pdf
+
+2G and 3G mobile networks use SS7 (Signalling System No. 7) for core control-plane signaling, including call setup, mobility management, roaming, and SMS delivery. [1] (https://mcns5g.com/project/ss7-signaling-in-4g-mobile-netwok-national-security-aspects/), [2] (https://safeguard.sh/resources/blog/ss7-and-diameter-explained-telecom-signalling-map-sigtran-and-signalling-firewalls), [3] (https://www.broadnet.me/answers/what-is-ss7)
+
+How SS7 Fits Into 2G and 3G
+
+• Core signaling: **SS7** (or its IP transport version, **SIGTRAN**) handles behind-the-scenes network messages between switches and databases like the Home Location Register (HLR) and Visitor Location Register (VLR). [1] (https://op.europa.eu/en/publication-detail/-/publication/2bcbea29-3eca-11e8-b5fe-01aa75ed71a1/language-en), [2] (https://www.p1sec.com/blog/core-network-the-backbone-of-mobile-communications), [3] (https://safeguard.sh/resources/blog/ss7-and-diameter-explained-telecom-signalling-map-sigtran-and-signalling-firewalls)
+• SMS and roaming: Protocols built on SS7 (such as MAP) carry routing and delivery instructions for text messages and international or cross-network roaming. [1] (https://www.itu.int/en/ITU-T/Workshops-and-Seminars/102019/Pages/default.aspx), [2] (https://nickvsnetworking.com/practical-ss7-sigtran-with-labs-part-1-intro/), [3] (https://www.broadnet.me/answers/what-is-ss7)
+• Fallback and interworking: Even as newer networks roll out, SS7 can still get involved when calls fall back to older circuit-switched 2G/3G networks or when traffic crosses between legacy and modern systems. [1] (https://epic.org/cisa-report-obtained-by-epic-confirms-critical-vulnerabilities-in-u-s-telecommunication-networks/), [2] (https://mcns5g.com/project/ss7-signaling-in-4g-mobile-netwok-national-security-aspects/)
+
+Newer Generations vs. SS7
+
+• 4G and 5G: 4G primarily uses Diameter rather than SS7 for core signaling, and 5G moves to service-based HTTP/2 architectures.
+• Why SS7 still matters?: Because SS7 was designed decades ago with high trust among interconnected carriers, it has well-known security weaknesses (like location tracking or SMS interception) if networks lack proper signaling firewalls and protections—and 2G/3G sunsets gradually reduce direct reliance on it. For more on how signaling protocols compare, see the EFF SS7 report or P1 Security's core network guide. 
+
+references: 
+- [1] (https://www.eff.org/deeplinks/2024/07/eff-fcc-ss7-vulnerable-and-telecoms-must-acknowledge)
+- [2] (https://www.p1sec.com/blog/core-network-the-backbone-of-mobile-communications)
+- [3] (https://safeguard.sh/resources/blog/ss7-and-diameter-explained-telecom-signalling-map-sigtran-and-signalling-firewalls)
+- [4] (https://www.linkedin.com/pulse/whatever-happened-ss7-telecommunications-james-j-dimmer-iii-asg9e), [5] (https://teleoss.co/ss7-firewall/)
+
