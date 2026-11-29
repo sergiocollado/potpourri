@@ -83,15 +83,15 @@ A Device Tree binds your sensor to a dedicated Linux kernel driver (typically vi
 
 ### When to Choose the Device Tree
 
-• You need precise timing. If you are reading an IMU or accelerometer at high frequencies, a Device Tree lets you assign a physical interrupt pin so the kernel captures data the exact microsecond it is ready.
-• An official driver already exists. Linux has thousands of built-in sensor drivers. Defining the chip in the Device Tree gives you immediate access to calibrated data through /sys/bus/iio/devices/ without writing driver logic.
-• You are building a final product. Kernel drivers handle power regulators, reset pins, and bus locking cleanly, making the system far more reliable.
+ - Precise timing is needed. If you are reading an IMU or accelerometer at high frequencies, a Device Tree lets you assign a physical interrupt pin so the kernel captures data the exact microsecond it is ready.
+ - An official driver already exists. Linux has thousands of built-in sensor drivers. Defining the chip in the Device Tree gives you immediate access to calibrated data through /sys/bus/iio/devices/ without writing driver logic.
+ - You are building a final product. Kernel drivers handle power regulators, reset pins, and bus locking cleanly, making the system far more reliable.
 
 ### When to Choose User Space
 
-• You are testing on a bench. If you just wired a sensor to a Raspberry Pi or BeagleBone, a 20-line Python script is the fastest way to verify the hardware works.
-• No kernel driver exists. Writing a custom Linux kernel module has a steep learning curve. Doing the register reads in user space avoids kernel-space complexity and crashes.
-• Timing does not matter. If you only log room temperature or ambient light once every few seconds, user-space latency is completely negligible.
+ - You are testing on a bench. If you just wired a sensor to a Raspberry Pi or BeagleBone, a 20-line Python script is the fastest way to verify the hardware works.
+ -  No kernel driver exists. Writing a custom Linux kernel module has a steep learning curve. Doing the register reads in user space avoids kernel-space complexity and crashes.
+ - Timing does not matter. If you only log room temperature or ambient light once every few seconds, user-space latency is completely negligible.
 
 ## How to connect the MPU6050 to RPpi zero 2w 
 
