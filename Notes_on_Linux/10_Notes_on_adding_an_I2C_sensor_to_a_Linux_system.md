@@ -111,6 +111,8 @@ The default interrupt pin is defind por gpio4:
  - https://github.com/raspberrypi/linux/blob/rpi-4.14.y/arch/arm/boot/dts/overlays/mpu6050-overlay.dts
  - https://forums.raspberrypi.com/viewtopic.php?t=230766
 
+[RpiZero2WPinout](https://github.com/sergiocollado/potpourri/blob/master/Notes_on_Linux/images/rpiZerow2PinOut.png)
+
 The MPU6050 depends on I2C so enable it in the rpi by the GUI or editing the configuration files. You can also enable the i2c interface with `sudo raspi-config`.
 
 Check the version of linux kernel used by the system with the command `uname -r`.
