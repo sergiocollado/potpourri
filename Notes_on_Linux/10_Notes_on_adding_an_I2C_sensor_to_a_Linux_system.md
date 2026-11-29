@@ -102,9 +102,9 @@ rpi            | mpu6050
 pin1 3.3V      | Vcc
 pin3 i2c1 sda  | SDA
 pin5 i2c1 scl  | SCL
-pin39 ground   | GND
+pin7 GPIO4     | INT (interrupt)
+pin9 ground    | GND
 pin34 ground   | AD0 (so the address is 0x68)
-pin7 GPIO4     | INT
 ```
 
 The default interrupt pin is defind por gpio4: 
