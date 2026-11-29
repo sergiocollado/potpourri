@@ -3,8 +3,8 @@
 
 ![mpu6050 image](https://github.com/sergiocollado/potpourri/blob/master/Notes_on_Linux/images/mpu6050.jpg)
 
-references:
- - how mpu6050 works: https://lastminuteengineers.com/mpu6050-accel-gyro-arduino-tutorial/
+References:
+ - How mpu6050 works: https://lastminuteengineers.com/mpu6050-accel-gyro-arduino-tutorial/
  - Help with reading mpu6050 configured with device tree and overlays: https://forums.raspberrypi.com/viewtopic.php?p=2314647&hilit=mpu6050#p2314647
      - https://docs.kernel.org/iio/iio_devbuf.html
      - https://docs.kernel.org/admin-guide/abi-testing-files.html#abi-file-testing-sysfs-bus-iio
@@ -64,6 +64,37 @@ also check with:
 cat /etc/os-release
 ```
 
+## What is the best option to interface a sensor from a linux system: Device tree or user-space
+
+Device tree is a way to define the hardware of a linux system for those peripherals that uses communication buses that don't have auto-discovery options (like I2C or SPI). So for example a sensor like the mpu6050 that interfaces by I2C needs to be defined in the device tree so the system knows it is there. 
+
+It is better to use thd device tree aproach for production systems, high-speed sampling, or sensors with existing kernel drivers, while reading from user space is better for rapid prototyping or slow, simple reads.
+
+A Device Tree binds your sensor to a dedicated Linux kernel driver (typically via the IIO or `hwmon` subsystems), whereas reading from user space means talking directly to raw buses like `/dev/i2c-*` or `/dev/spidev*`
+
+| Feature | Device Tree (Kernel Driver) |  User-Space (i2c-dev / spidev)   |
+| ----------- | ----------- | ----------- |
+| Setup & Iteration | Slower. Requires writing .dts files, compiling, and rebooting. |  Fast. Edit a Python or C script and run it immediately.   |
+| Timing & Latency | Low jitter. Uses hardware interrupts (IRQs) and kernel timestamps. |  Low jitter. Uses hardware interrupts (IRQs) and kernel timestamps.  |
+| Calibration & Math | Handled automatically by the kernel driver; outputs clean units. | You must manually read calibration registers and code the math.  |
+| Driver Availability | 	Requires an existing mainline driver or writing a kernel module | Works with any sensor, even custom or undocumented chips.  |
+| Concurrency | Safe. Kernel serializes bus access across multiple apps. | Risky. Multiple scripts accessing the bus can collide.  |
+
+
+### When to Choose the Device Tree
+
+• You need precise timing. If you are reading an IMU or accelerometer at high frequencies, a Device Tree lets you assign a physical interrupt pin so the kernel captures data the exact microsecond it is ready.
+• An official driver already exists. Linux has thousands of built-in sensor drivers. Defining the chip in the Device Tree gives you immediate access to calibrated data through /sys/bus/iio/devices/ without writing driver logic.
+• You are building a final product. Kernel drivers handle power regulators, reset pins, and bus locking cleanly, making the system far more reliable.
+
+### When to Choose User Space
+
+• You are testing on a bench. If you just wired a sensor to a Raspberry Pi or BeagleBone, a 20-line Python script is the fastest way to verify the hardware works.
+• No kernel driver exists. Writing a custom Linux kernel module has a steep learning curve. Doing the register reads in user space avoids kernel-space complexity and crashes.
+• Timing does not matter. If you only log room temperature or ambient light once every few seconds, user-space latency is completely negligible.
+
+## How to connect the MPU6050 to RPpi zero 2w 
+
 The connection of the device shoud be (reference: https://pinout.xyz/pinout/ground):
 
 ```
@@ -112,7 +143,7 @@ load the overlay, move the overlay to the overlay's folder
 sudo cp my_overaly.dtbo /boot/overalays
 ```
 
-add the overlay into the configuration. (the actual line can be slightly different with regard the os version, check here: https://github.com/raspberrypi/linux/tree/rpi-6.12.y/arch/arm/boot/dts/overlays
+Add the overlay into the configuration (the actual line can be slightly different with regard the os version, check here: https://github.com/raspberrypi/linux/tree/rpi-6.12.y/arch/arm/boot/dts/overlays)
 ```
 sudo sh -c "echo my_overlay.dtbo >> /boot/config.txt" # or just open the config.txt file and add the overlay
 ```
@@ -697,7 +728,6 @@ int main(int argc, char *argv[]) {
 ```
 
 Other way: 
-
 
 ```c
 #include <stdio.h>
@@ -1975,5 +2005,105 @@ comp_roll  = alpha * (comp_roll  + gx_dps * dt_s * RAD_TO_DEG) + (1.0 - alpha) *
 comp_pitch = alpha * (comp_pitch + gy_dps * dt_s * RAD_TO_DEG) + (1.0 - alpha) * accel_pitch;
 ```
 
+## How to use an interrupt to read from the sensor in user-space
+
+For this it will be used the `gpiod` library (or the modern `libgpiod` interface). Reference: https://libgpiod.readthedocs.io/en/master/
+
+```
+rpi            | mpu6050
+pin2 5V        | Vcc
+pin3 i2c1 sda  | SDA
+pin5 i2c1 scl  | SCL
+pin39 ground   | GND /
+pin34 ground   | AD0 (so the address is 0x68)
+pin18 GPIO24  | INTERRUPT (Dedicated External Interrupt Input)
+```
+
+Intall the library: 
+
+```
+sudo apt update
+sudo apt install libgpiod-dev
+```
+
+to compile the program it would be: 
+
+```
+gcc -o mpu_interrupt mpu_interrupt.c -lgpiod
+./mpu_interrupt
+```
+
+A draft of the program would be: 
+
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <gpiod.h>
+
+// Define the GPIO offset number (Not the physical pin number)
+#define INTERRUPT_GPIO_PIN 24  // We are using GPIO 24 (Physical Pin 18)
+
+int main() {
+    struct gpiod_chip *chip;
+    struct gpiod_line *line;
+    struct gpiod_line_event event;
+    int status;
+
+    // 1. Open the primary GPIO chip character device driver (gpiochip0 manages the main header)
+    chip = gpiod_chip_open_by_name("gpiochip0");
+    if (!chip) {
+        perror("Failed to open gpiochip0. Run with sudo permissions if required.");
+        return EXIT_FAILURE;
+    }
+
+    // 2. Map our specific tracking pin out of the chip structure
+    line = gpiod_chip_get_line(chip, INTERRUPT_GPIO_PIN);
+    if (!line) {
+        perror("Failed to look up the designated GPIO line.");
+        gpiod_chip_close(chip);
+        return EXIT_FAILURE;
+    }
+
+    // 3. Request the line to listen specifically for RISING edge hardware pulses.
+    // This tells Linux to set up the kernel-level interrupt service routine for us.
+    status = gpiod_line_request_rising_edge_events(line, "mpu6050_isr");
+    if (status < 0) {
+        perror("Failed to request rising edge event notification.");
+        gpiod_chip_close(chip);
+        return EXIT_FAILURE;
+    }
+
+    printf("Successfully hooked GPIO %d! Waiting for MPU6050 Data Ready Interrupts...\n\n", INTERRUPT_GPIO_PIN);
+
+    // 4. Main Event Processing Loop
+    while (1) {
+        // gpiod_line_event_wait blocks the execution thread cleanly with 0% CPU consumption.
+        // It returns immediately once the hardware pin triggers a RISING transition.
+        status = gpiod_line_event_wait(line, NULL); // NULL means block indefinitely until triggered
+        
+        if (status > 0) {
+            // Read the structural event validation tracking packet from the kernel queue
+            if (gpiod_line_event_read(line, &event) == 0) {
+                if (event.event_type == GPIOD_LINE_EVENT_RISING_EDGE) {
+                    
+                    // -----------------------------------------------------------
+                    // PLACE YOUR 50Hz PROCESSING HERE
+                    // 1. Read I2C Registers from MPU6050
+                    // 2. Feed readings into your One-Line Complementary Filter
+                    // -----------------------------------------------------------
+                    printf("[INTERRUPT TRIGGERED] New MPU6050 data packet is ready inside the buffer!\n");
+                    
+                }
+            }
+        }
+    }
+
+    // Clean up hardware handles safely if the loop ever breaks
+    gpiod_line_release(line);
+    gpiod_chip_close(chip);
+    return EXIT_SUCCESS;
+}
+```
 
 
