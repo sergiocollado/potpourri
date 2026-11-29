@@ -99,7 +99,7 @@ The connection of the device shoud be (reference: https://pinout.xyz/pinout/grou
 
 ```
 rpi            | mpu6050
-pin2 5V        | Vcc
+pin1 3.3V      | Vcc
 pin3 i2c1 sda  | SDA
 pin5 i2c1 scl  | SCL
 pin39 ground   | GND
