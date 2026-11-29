@@ -64,7 +64,7 @@ also check with:
 cat /etc/os-release
 ```
 
-## What is the best option to interface a sensor from a linux system: Device tree or user-space
+## What is the best option to interface a sensor from a linux system: Device tree or user-space?
 
 Device tree is a way to define the hardware of a linux system for those peripherals that uses communication buses that don't have auto-discovery options (like I2C or SPI). So for example a sensor like the mpu6050 that interfaces by I2C needs to be defined in the device tree so the system knows it is there. 
 
