@@ -1986,7 +1986,7 @@ Breaking down the elements of this single line:
 
 #### Implementation
 
-```
+```C
 // 1. Declare persistent variables outside the tracking loop
 double comp_roll = 0.0;
 double comp_pitch = 0.0;
@@ -2023,21 +2023,21 @@ pin18 GPIO24  | INTERRUPT (Dedicated External Interrupt Input)
 
 Intall the library: 
 
-```
+```bash
 sudo apt update
 sudo apt install libgpiod-dev
 ```
 
 to compile the program it would be: 
 
-```
+```bash
 gcc -o mpu_interrupt mpu_interrupt.c -lgpiod
 ./mpu_interrupt
 ```
 
 A draft of the program would be: 
 
-```
+```C
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
