@@ -997,6 +997,10 @@ A hardware-triggered ring buffer eliminates the overhead of reading text files f
 To use buffered mode, you must bind the trigger, enable the scan elements (channels), allocate the buffer, and demultiplex the raw bytes.
 
 ```C
+//compile and run with:
+// gcc -Wall -O2 read_mpu6050.c -o read_mpu6050 -liio
+// ./read_mpu6050
+
 #include <iio.h>
 #include <stdio.h>
 #include <stdlib.h>
