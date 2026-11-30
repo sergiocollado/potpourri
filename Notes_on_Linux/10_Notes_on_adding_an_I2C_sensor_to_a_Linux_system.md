@@ -858,11 +858,13 @@ The code uses standard Linux sysfs attributes (iio_channel_attr_read_longlong).
  - How it works: Every time your code calls this function, the operating system directly queries the sensor driver, reads a single data point, and hands it back to your program as a string conversion.
  - Best for: Low-speed applications (under ~100 Hz) such as reading environmental sensors (temperature, pressure, gas levels, or battery voltages).
  - Pros: Extremely simple code; no buffer setup or cleanup required.
+ - Ideal for low-to-moderate sampling rates (up to ~50 Hz) and simple telemetry
 
 #### 2. The Buffer Method (Required for High-Speed Streams)
 You must create a reading buffer if you are capturing high-speed continuous data stream packets (like audio, RF, or fast 3-axis accelerometer profiles).
  - How it works: The hardware or driver pushes data continuously into a kernel-level Ring Buffer. Your C program then pulls chunks of data out of this buffer using an iio_buffer struct.
  - Best for: High-speed data (over 100 Hz up to MHz) like accelerometers, gyroscopes, IMUs, and ADCs.
+   
 
 ### Example with libiio Attribute method
 
@@ -981,6 +983,152 @@ int main(void) {
 
 ```
 
+## Libiio program with hardware-triggered ring buffers (iio_device_create_buffer)
+
+A hardware-triggered ring buffer eliminates the overhead of reading text files from /sys/bus/iio/ on every sample. Instead of your C program polling the sensor, the MPU6050 uses its INT pin to notify the Raspberry Pi kernel every time a new measurement is ready, pushing raw binary frames directly into a kernel ring buffer.
+
+
+### How It Works
+ - Hardware Trigger: When the MPU6050 finishes an internal measurement cycle, it pulses the INT pin (GPIO 4).
+ - Kernel Interrupt Handler: The Linux inv-mpu6050 driver catches the interrupt, reads all enabled sensor registers over I2C in a single burst, and places the binary data into a ring buffer.
+ - Zero-Copy / Block Reads: Your C program blocks on iio_buffer_refill() until a batch of samples (e.g., 16 samples) is ready, then unpacks the binary data in memory.
+ - Deterministic Timing: Samples are spaced strictly by the MPU6050's internal hardware clock rather than Linux user-space scheduler jitter, and each frame can include a hardware-captured kernel timestamp.
+
+To use buffered mode, you must bind the trigger, enable the scan elements (channels), allocate the buffer, and demultiplex the raw bytes.
+
+```C
+#include <iio.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <signal.h>
+#include <endian.h>
+
+static volatile int keep_running = 1;
+
+void int_handler(int dummy) {
+    keep_running = 0;
+}
+
+int main(void) {
+    signal(SIGINT, int_handler);
+
+    /* 1. Create context and find the MPU6050 device */
+    struct iio_context *ctx = iio_create_local_context();
+    if (!ctx) {
+        perror("Unable to create IIO context");
+        return EXIT_FAILURE;
+    }
+
+    struct iio_device *dev = iio_context_find_device(ctx, "mpu6050");
+    if (!dev) {
+        fprintf(stderr, "Error: mpu6050 device not found.\n");
+        iio_context_destroy(ctx);
+        return EXIT_FAILURE;
+    }
+
+    /* 2. Find and assign the hardware trigger (usually named mpu6050-dev0) */
+    struct iio_device *trig = iio_context_find_device(ctx, "mpu6050-dev0");
+    if (!trig || !iio_device_is_trigger(trig)) {
+        fprintf(stderr, "Error: Hardware trigger not found. Check INT pin wiring and Device Tree.\n");
+        iio_context_destroy(ctx);
+        return EXIT_FAILURE;
+    }
+
+    if (iio_device_set_trigger(dev, trig) < 0) {
+        perror("Failed to assign trigger to device");
+        iio_context_destroy(ctx);
+        return EXIT_FAILURE;
+    }
+
+    /* 3. Set hardware sampling frequency (e.g., 200 Hz) */
+    iio_device_attr_write_longlong(dev, "sampling_frequency", 200);
+
+    /* 4. Find channels (true = scan element for buffered capture) */
+    struct iio_channel *accel_x = iio_device_find_channel(dev, "accel_x", false);
+    struct iio_channel *accel_y = iio_device_find_channel(dev, "accel_y", false);
+    struct iio_channel *accel_z = iio_device_find_channel(dev, "accel_z", false);
+    struct iio_channel *gyro_x  = iio_device_find_channel(dev, "anglvel_x", false);
+    struct iio_channel *gyro_y  = iio_device_find_channel(dev, "anglvel_y", false);
+    struct iio_channel *gyro_z  = iio_device_find_channel(dev, "anglvel_z", false);
+    struct iio_channel *ts      = iio_device_find_channel(dev, "timestamp", false);
+
+    /* Enable channels so the kernel includes them in the ring buffer */
+    iio_channel_enable(accel_x);
+    iio_channel_enable(accel_y);
+    iio_channel_enable(accel_z);
+    iio_channel_enable(gyro_x);
+    iio_channel_enable(gyro_y);
+    iio_channel_enable(gyro_z);
+    if (ts) iio_channel_enable(ts);
+
+    /* Read scale factors */
+    double accel_scale = 1.0, gyro_scale = 1.0;
+    iio_channel_attr_read_double(accel_x, "scale", &accel_scale);
+    iio_channel_attr_read_double(gyro_x, "scale", &gyro_scale);
+
+    /* 5. Create ring buffer (holds 16 samples per refill batch) */
+    struct iio_buffer *rxbuf = iio_device_create_buffer(dev, 16, false);
+    if (!rxbuf) {
+        perror("Could not create IIO buffer");
+        iio_context_destroy(ctx);
+        return EXIT_FAILURE;
+    }
+
+    printf("Streaming buffered data at 200 Hz (Press Ctrl+C to stop)...\n");
+
+    /* 6. Continuous buffer refill loop */
+    while (keep_running) {
+        ssize_t nbytes = iio_buffer_refill(rxbuf);
+        if (nbytes < 0) {
+            perror("Buffer refill error");
+            break;
+        }
+
+        /* Step through each sample frame inside the buffer */
+        void *p_end = iio_buffer_end(rxbuf);
+        ptrdiff_t p_inc = iio_buffer_step(rxbuf);
+
+        for (void *p_dat = iio_buffer_first(rxbuf, accel_x); p_dat < p_end; p_dat += p_inc) {
+            /* MPU6050 outputs 16-bit big-endian integers; convert to host endianness */
+            int16_t raw_ax, raw_ay, raw_az, raw_gx, raw_gy, raw_gz;
+            int64_t timestamp = 0;
+
+            iio_channel_convert(accel_x, &raw_ax, p_dat + iio_channel_get_index(accel_x) * 2);
+            /* Safer approach: use iio_channel_read() to extract and convert automatically */
+            iio_channel_read(accel_x, rxbuf, &raw_ax, sizeof(raw_ax));
+        }
+
+        /* Cleanest extraction using iio_channel_read into contiguous arrays */
+        int16_t ax[16], ay[16], az[16], gx[16], gy[16], gz[16];
+        int64_t timestamps[16];
+
+        size_t samples = nbytes / p_inc;
+        iio_channel_read(accel_x, rxbuf, ax, sizeof(ax));
+        iio_channel_read(accel_y, rxbuf, ay, sizeof(ay));
+        iio_channel_read(accel_z, rxbuf, az, sizeof(az));
+        iio_channel_read(gyro_x,  rxbuf, gx, sizeof(gx));
+        iio_channel_read(gyro_y,  rxbuf, gy, sizeof(gy));
+        iio_channel_read(gyro_z,  rxbuf, gz, sizeof(gz));
+        if (ts) iio_channel_read(ts, rxbuf, timestamps, sizeof(timestamps));
+
+        /* Print the latest sample in the batch */
+        size_t last = samples - 1;
+        printf("TS: %lld ns | Accel: [%6.2f, %6.2f, %6.2f] m/s^2 | Gyro: [%6.2f, %6.2f, %6.2f] rad/s\r",
+               (long long)timestamps[last],
+               ax[last] * accel_scale, ay[last] * accel_scale, az[last] * accel_scale,
+               gx[last] * gyro_scale,  gy[last] * gyro_scale,  gz[last] * gyro_scale);
+        fflush(stdout);
+    }
+
+    /* 7. Cleanup */
+    printf("\nStopping stream and releasing buffer...\n");
+    iio_buffer_destroy(rxbuf);
+    iio_device_set_trigger(dev, NULL);
+    iio_context_destroy(ctx);
+    return EXIT_SUCCESS;
+}
+```
 
 ## Program without libiio
 
