@@ -2104,6 +2104,12 @@ Uplink meaning starting from the Ram node or the G node B towards the AMF.
 
 
 
+## Reference between call-flows and 3gpp specification
+
+|  Procedure | spec |
+| --- | --- |
+| procedure | spec number |
+
 
 
 
