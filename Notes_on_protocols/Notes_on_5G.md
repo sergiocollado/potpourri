@@ -2108,6 +2108,40 @@ Uplink meaning starting from the Ram node or the G node B towards the AMF.
 
 |  Procedure | spec |
 | --- | --- |
+| Initial registration  | [Procedures for 5G 23.502 v 16.7.1 section 4.2.2.2 - Registration procedures](https://www.etsi.org/deliver/etsi_ts/123500_123599/123502/16.07.01_60/ts_123502v160701p.pdf) |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
+| procedure | spec number |
 | procedure | spec number |
 
 
