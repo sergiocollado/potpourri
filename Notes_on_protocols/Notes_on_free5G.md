@@ -367,6 +367,7 @@ reference:
  - [Installing a TNGFUE](https://free5gc.org/guide/TNGF/tngfue-installation/)
  - [Enable OAuth2 on SBI](https://free5gc.org/doc/OAuth2/oauth2_enable/)
  - [free5GC Simple Apps](https://free5gc.org/guide/6-simple-app/)
+ - [videos playlist](https://www.youtube.com/watch?v=R-9vH_6VJ2Q&list=PLeDUIabcS2_rQd3yVJrBAYb-MbcqNgjC9)
    
 
 To build and run free5GC safely and consistently, it’s best to use a virtual machine (VM). A VM provides an isolated environment that prevents conflicts with your host system and ensures consistent behavior across setups.
