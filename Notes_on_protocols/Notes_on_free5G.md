@@ -357,7 +357,7 @@ Communication interfaces are what bind the 5G Core. Reference point interfaces c
 ## Building and running free5G
 
 reference:
- - (Guide)[https://free5gc.org/guide/]
+ - [Guide](https://free5gc.org/guide/)
  - (Creating a Ubuntu VM using VirtualBox)[https://free5gc.org/guide/1-vm-en/]
  - (Creating and Configuring a free5GC VM)[https://free5gc.org/guide/2-config-vm-en/]
  - (Build and Install free5GC)[https://free5gc.org/guide/3-install-free5gc/]
