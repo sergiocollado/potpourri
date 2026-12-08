@@ -358,15 +358,15 @@ Communication interfaces are what bind the 5G Core. Reference point interfaces c
 
 reference:
  - [Guide](https://free5gc.org/guide/)
- - (Creating a Ubuntu VM using VirtualBox)[https://free5gc.org/guide/1-vm-en/]
- - (Creating and Configuring a free5GC VM)[https://free5gc.org/guide/2-config-vm-en/]
- - (Build and Install free5GC)[https://free5gc.org/guide/3-install-free5gc/]
- - (Test free5GC)[https://free5gc.org/guide/4-test-free5gc/]
- - (Installing a UE/RAN Simulator)[https://free5gc.org/guide/5-install-ueransim/]
- - (Installing a N3IWUE)[https://free5gc.org/guide/n3iwue-installation/]
- - (Installing a TNGFUE)[https://free5gc.org/guide/TNGF/tngfue-installation/]
- - (Enable OAuth2 on SBI)[https://free5gc.org/doc/OAuth2/oauth2_enable/]
- - (free5GC Simple Apps)[https://free5gc.org/guide/6-simple-app/]
+ - [Creating a Ubuntu VM using VirtualBox](https://free5gc.org/guide/1-vm-en/)
+ - [Creating and Configuring a free5GC VM](https://free5gc.org/guide/2-config-vm-en/)
+ - [Build and Install free5GC](https://free5gc.org/guide/3-install-free5gc/)
+ - [Test free5GC](https://free5gc.org/guide/4-test-free5gc/)
+ - [Installing a UE/RAN Simulator])https://free5gc.org/guide/5-install-ueransim/)
+ - [Installing a N3IWUE](https://free5gc.org/guide/n3iwue-installation/)
+ - [Installing a TNGFUE](https://free5gc.org/guide/TNGF/tngfue-installation/)
+ - [Enable OAuth2 on SBI](https://free5gc.org/doc/OAuth2/oauth2_enable/)
+ - [free5GC Simple Apps](https://free5gc.org/guide/6-simple-app/)
    
 
 To build and run free5GC safely and consistently, it’s best to use a virtual machine (VM). A VM provides an isolated environment that prevents conflicts with your host system and ensures consistent behavior across setups.
