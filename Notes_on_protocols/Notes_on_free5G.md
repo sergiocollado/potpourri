@@ -362,7 +362,7 @@ reference:
  - [Creating and Configuring a free5GC VM](https://free5gc.org/guide/2-config-vm-en/)
  - [Build and Install free5GC](https://free5gc.org/guide/3-install-free5gc/)
  - [Test free5GC](https://free5gc.org/guide/4-test-free5gc/)
- - [Installing a UE/RAN Simulator])https://free5gc.org/guide/5-install-ueransim/)
+ - [Installing a UE/RAN Simulator](https://free5gc.org/guide/5-install-ueransim/)
  - [Installing a N3IWUE](https://free5gc.org/guide/n3iwue-installation/)
  - [Installing a TNGFUE](https://free5gc.org/guide/TNGF/tngfue-installation/)
  - [Enable OAuth2 on SBI](https://free5gc.org/doc/OAuth2/oauth2_enable/)
