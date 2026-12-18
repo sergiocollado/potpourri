@@ -464,6 +464,8 @@ After making these changes, reboot the VM to apply them.
 
 reference: https://free5gc.org/guide/2-config-vm-en/#4-setting-static-ip-address
 
+About netplan: https://netplan.readthedocs.io/en/stable/using-static-ip-addresses/
+
 By default, the Host-only network interface obtains its IP address through DHCP. However, the cloned free5GC VM will not automatically receive a new IP address, so you need to configure it manually. Use the following commands:
 ```
 sudo vim /etc/netplan/00-installer-config.yaml
@@ -494,6 +496,9 @@ network:
       addresses: [192.168.56.101/24]
   version: 2
 ```
+
+check the file with the command: `netplan get`.
+
 
 After modifying the file, apply the settings with these commands:
 
