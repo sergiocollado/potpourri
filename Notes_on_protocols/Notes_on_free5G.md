@@ -396,6 +396,8 @@ Allocate at least 1-2 CPUs and a minimum of 2048MB of memory.
 
 Add a “Host-only” network interface to allow communication between your host and VM.
 
+Reference for setting the virtual box network interface: https://carleton.ca/scs/2024/creating-a-new-host-only-adapter-in-virtualbox/
+
 ### 3 Complete the Ubuntu Installation
 
 reference: https://free5gc.org/guide/1-vm-en/#3-create-a-ubuntu-server-vm
