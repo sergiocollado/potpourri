@@ -591,9 +591,15 @@ sudo apt install -y mongodb-org
 After installation, use the final command to start the database service and verify it's running correctly.
 
 ```
+# using systemd
 sudo systemctl start mongod
 sudo systemctl status mongod
+sudo systemctl enable mongod    # optional
+# using init
+sudo service mongod start
+sudo service mongod status
 ```
+
 You should see active (running) in the status output, which confirms a successful installation.
 
 ### Step 5: Install Build Dependencies
