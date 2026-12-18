@@ -544,13 +544,18 @@ free5GC is written in Go. You need to install the specific version it was built 
 
 The following commands will download the Go archive, extract it to the correct location, and set up the necessary environment variables in your .bashrc file so your system can find and use Go.
 ```
+# retrieve the installer
 wget https://dl.google.com/go/go1.21.8.linux-amd64.tar.gz
+# uncompress it
 sudo tar -C /usr/local -zxvf go1.21.8.linux-amd64.tar.gz
+# create folders
 mkdir -p ~/go/{bin,pkg,src}
+# define enviromental variables and add them to the termanal init scrit
 echo 'export GOPATH=$HOME/go' >> ~/.bashrc
 echo 'export GOROOT=/usr/local/go' >> ~/.bashrc
 echo 'export PATH=$PATH:$GOPATH/bin:$GOROOT/bin' >> ~/.bashrc
 echo 'export GO111MODULE=auto' >> ~/.bashrc
+# reload the init script
 source ~/.bashrc
 ```
 
