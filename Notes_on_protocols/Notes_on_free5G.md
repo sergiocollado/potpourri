@@ -516,6 +516,8 @@ Your cloned VM is now configured with a unique hostname and a stable network ide
 
 Once done, reboot `sudo reboot -f` and check the system ip: `ip address`, the ipv4 address should be the previously defined one.
 
+Finally check that the virtual machine has internet access: `ping google.com`.
+
 ## Installing the required packages
 
 Before you can build and run free5GC, you need to install several system packages and dependencies. This ensures your system has the proper tools, Go runtime, database support, and development libraries.
