@@ -387,7 +387,186 @@ If you’re analyzing SS7 traffic, you might use:
 | **Alternative (4G/5G)**  | IP/Ethernet (Gigabit/LAN)                   | Diameter, SIP (Packet-switched)   |
 
 
+In **SS7 (Signaling System No. 7)**, the network is composed of **specialized nodes** that handle signaling, routing, and database queries. These nodes work together to enable **call setup, routing, mobility management, and supplementary services** in telephony and mobile networks. Below is a breakdown of the **key SS7 nodes** and their roles:
 
+---
+
+### **1. Signal Transfer Point (STP)**
+**Role**:
+- Acts as a **relay node** for SS7 messages (similar to a router in IP networks).
+- **Routes signaling messages** between **Service Switching Points (SSPs)** and **Service Control Points (SCPs)**.
+- Provides **message queuing and retransmission** in case of link failures.
+- Often deployed in **redundant pairs** for high availability.
+
+**Key Functions**:
+- **Message forwarding** (MTP Level 3 routing).
+- **Link management** (MTP Level 2 error recovery).
+- **Traffic aggregation** (reduces SSP-SCP direct connections).
+
+**Example**:
+If a call from New York needs to reach London, the STP in the U.S. forwards the SS7 message to an STP in Europe before it reaches the destination SSP.
+
+---
+
+### **2. Service Switching Point (SSP)**
+**Role**:
+- The **primary network element** that **originates, terminates, or switches calls**.
+- Acts as a **gateway** between the **user plane (voice/data)** and the **control plane (SS7 signaling)**.
+- Found in:
+  - **Mobile networks**: **Mobile Switching Center (MSC)** or **Base Station Controller (BSC)**.
+  - **Landline networks**: **Local Exchange (LE)** or **Tandem Switch**.
+
+**Key Functions**:
+- **Call setup/teardown** (using ISUP for circuit-switched calls).
+- **Querying databases** (e.g., HLR for mobile subscriber info via TCAP).
+- **Interfacing with users** (e.g., dialing a number triggers SS7 signaling).
+
+**Example**:
+When you dial a number, your **SSP (MSC)** sends an **Initial Address Message (IAM)** via SS7 to route the call.
+
+---
+
+### **3. Service Control Point (SCP)**
+**Role**:
+- A **database node** that stores **subscriber and service-related information**.
+- Responds to queries from **SSPs** (e.g., "Is this number valid?" or "Where is this mobile user?").
+- Does **not** handle call routing directly—it provides **data** to SSPs/STPs.
+
+**Types of SCPs**:
+| **SCP Type**       | **Database**               | **Function**                                  |
+|--------------------|----------------------------|-----------------------------------------------|
+| **Home Location Register (HLR)** | Mobile subscriber data | Stores **IMSI, MSISDN, location, roaming info**. |
+| **Authentication Center (AUC)** | Authentication keys | Handles **SIM card authentication**.          |
+| **Equipment Identity Register (EIR)** | IMEI database | Blocks **stolen/blacklisted devices**.        |
+| **Visitor Location Register (VLR)** | Temporary data | Caches subscriber info for faster access.     |
+| **Short Message Service Center (SMSC)** | SMS queue | Stores SMS messages for delivery.            |
+| **Prepaid Database** | Call credit balance | Manages **prepaid calling limits**.           |
+
+**Example**:
+When a mobile user roams, the **VLR** (temporary SCP) queries the **HLR** (permanent SCP) via SS7 to get the subscriber’s location.
+
+---
+
+### **4. Signal Transfer Access Point (STAP)**
+**Role**:
+- A **hybrid node** that acts as an **interface between SS7 and non-SS7 networks**.
+- Used when **SS7 needs to connect to IP-based networks** (e.g., VoIP, Diameter).
+- Often found in **gateways** (e.g., PSTN ↔ VoIP).
+
+**Example**:
+A **VoIP gateway** might use a STAP to translate **SS7 signaling (ISUP)** into **SIP** for VoIP calls.
+
+---
+
+### **5. Other SS7-Related Nodes**
+| **Node**               | **Role**                                                                 | **Example**                          |
+|------------------------|--------------------------------------------------------------------------|--------------------------------------|
+| **Media Gateway (MGW)** | Converts between **circuit-switched (SS7) and packet-switched (VoIP)**. | PSTN ↔ SIP trunking.                 |
+| **Signaling Gateway**  | Translates between **SS7 and Diameter/SIP**.                            | 3GPP ↔ IMS (VoLTE).                  |
+| **SS7 Firewall**       | Monitors/blocks malicious SS7 traffic (e.g., spoofing).                 | Radcom, Nokia SS7 Firewall.          |
+| **SS7 Tap**            | Passive monitoring device to **capture SS7 messages** for analysis.      | Tecore TAPS.                         |
+
+---
+
+### **6. SS7 Network Topology Example**
+Here’s how these nodes interact in a **mobile call scenario**:
+```
+[Mobile User] → [BTS] → [BSC] → [MSC (SSP)]
+       ↓ (SS7 Signaling)
+[STP] → [HLR (SCP)] → [VLR (SCP)] → [STP] → [Destination MSC (SSP)]
+       ↓ (Voice Path)
+[PSTN/VoIP Gateway] → [Destination User]
+```
+
+1. **SSP (MSC)** sends a query to the **HLR (SCP)** via **STP** to check the subscriber’s location.
+2. **STP** relays the message to the **VLR (SCP)** for temporary data.
+3. The **destination MSC (SSP)** sets up the call path.
+4. **STAP** (if present) may translate SS7 into SIP for VoIP.
+
+---
+
+### **7. SS7 Nodes in 4G/5G (Evolution)**
+While SS7 is being replaced by **Diameter/IMS** in modern networks, its nodes are evolving:
+| **SS7 Node**       | **4G/5G Equivalent**               | **Protocol**       |
+|--------------------|------------------------------------|--------------------|
+| STP                | **Diameter Agent** (or **SS7 Proxy**) | Diameter, SIP      |
+| SSP                | **MSC Server / PSTN Gateway**      | Diameter, SIP      |
+| SCP (HLR)          | **Home Subscriber Server (HSS)**   | Diameter           |
+| VLR                | **MME (Mobility Management Entity)** | Diameter           |
+| SMSC               | **SMF (Session Management Function)** | HTTP/REST (5G)    |
+
+---
+
+### **8. Key Takeaways**
+| **Node**          | **Primary Role**                          | **Key Protocols Used**       |
+|-------------------|-------------------------------------------|------------------------------|
+| **STP**           | Relay SS7 messages (like a router).      | MTP Level 3                  |
+| **SSP**           | Originate/terminate calls (MSC, LE).     | ISUP, TCAP                   |
+| **SCP**           | Database for subscriber/service data.     | TCAP, CAP (for mobile)       |
+| **STAP**          | Bridge SS7 ↔ IP (VoIP, Diameter).        | SIP, Diameter                 |
+| **HLR/VLR**       | Mobile subscriber location/auth data.     | TCAP                         |
+
+---
+### **9. Visual Diagram of SS7 Nodes**
+```
+[User Device]
+       ↓
+[SSP (MSC/LE)] → (SS7) → [STP] → [SCP (HLR)] ←→ [STP] → [SSP (Destination)]
+       ↑
+[STAP] (if VoIP gateway is involved)
+```
+
+---
+### **10. Common SS7 Attacks Targeting These Nodes**
+| **Attack**               | **Affected Node** | **Impact**                          |
+|--------------------------|-------------------|-------------------------------------|
+| **SS7 Spoofing**         | STP, SSP          | Fake routing (call interception).   |
+| **HLR Query Flooding**   | SCP (HLR)         | DoS on subscriber databases.        |
+| **IMSI Catchers**        | SSP, STP          | Location tracking via SS7 queries.  |
+| **Number Porting Fraud** | SCP (HLR)         | Redirecting numbers to malicious carriers. |
+| **SMS Interception**     | SMSC              | Reading SMS via SS7.               |
+
+---
+### **11. Tools to Monitor SS7 Nodes**
+- **Protocol Analyzers**:
+  - **Tecore TAPS** (SS7-specific).
+  - **Wireshark** (with SS7 plugins).
+- **SS7 Firewalls**:
+  - **Radcom SS7 Firewall**.
+  - **Nokia SS7 Security Manager**.
+- **Simulators**:
+  - **SS7Soft** (for testing).
+  - **OpenSS7** (open-source SS7 stack).
+
+---
+### **12. Future of SS7 Nodes**
+- **Short-term**: SS7 will remain for **roaming and legacy PSTN** until **2030+**.
+- **Long-term**:
+  - **Diameter/IMS** will replace SS7 in **4G/5G core networks**.
+  - **5G’s cloud-native SS7** (e.g., **vSS7**) may reduce hardware dependency.
+  - **Encryption** (e.g., **Diameter over TLS**) will secure SS7-like functions.
+
+---
+### **Summary Table**
+| **Node**       | **Function**                          | **Where It’s Used**               | **Key Protocol**       |
+|----------------|---------------------------------------|-----------------------------------|------------------------|
+| **STP**        | Relay SS7 messages.                   | Global SS7 network.               | MTP Level 3            |
+| **SSP**        | Switch calls (MSC, LE).               | Mobile/PSTN networks.             | ISUP, TCAP             |
+| **SCP**        | Database for subscriber data.         | HLR, VLR, SMSC.                   | TCAP                   |
+| **STAP**       | Bridge SS7 ↔ IP (VoIP).               | PSTN ↔ VoIP gateways.             | SIP, Diameter           |
+| **HLR**        | Stores mobile subscriber info.         | GSM/3G networks.                  | TCAP                   |
+| **VLR**        | Caches subscriber data temporarily.    | Roaming scenarios.                | TCAP                   |
+
+---
+### **Final Answer**
+SS7 networks consist of **five primary node types**:
+1. **STP** (Signal Transfer Point) – Relays messages.
+2. **SSP** (Service Switching Point) – Handles calls (MSC, LE).
+3. **SCP** (Service Control Point) – Databases (HLR, VLR, SMSC).
+4. **STAP** (Signal Transfer Access Point) – Bridges SS7 ↔ IP.
+5. **Secondary Nodes** (MGW, Firewalls, Taps) – Support functions.
+
+Each node plays a critical role in **call routing, authentication, and mobility**, but **security remains a major challenge** due to SS7’s lack of built-in encryption. Modern networks are gradually replacing SS7 with **Diameter/IMS**, though full migration will take years.
 
 
 
