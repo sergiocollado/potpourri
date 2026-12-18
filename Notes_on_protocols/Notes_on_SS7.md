@@ -242,7 +242,149 @@ SS7 was designed in the **1970s** when **cybersecurity was not a priority**—to
 - [NIST SS7 Security Guide](https://csrc.nist.gov/projects/ss7-security)
 
 
+The **physical medium** for **SS7 (Signaling System No. 7)** depends on the **network infrastructure** and era of deployment. SS7 was designed to work over **dedicated, high-reliability circuits** optimized for signaling rather than voice/data traffic. Here’s a breakdown of the physical media used:
 
+---
+
+### **1. Traditional SS7 Physical Media (Legacy Networks)**
+#### **A. Leased Circuit Lines (Primary Rate & Basic Rate)**
+SS7 primarily uses **synchronous digital hierarchy (SDH)** or **synchronous optical networking (SONET)** circuits, but historically relied on:
+- **E1 (European Standard)**
+  - **2.048 Mbps** (30 B+D channels: 32 channels total).
+  - Each **B-channel (64 kbps)** can carry SS7 signaling.
+  - **Frame structure**: 256 bits (24 B-channels + 8 bits for framing/alignment).
+  - Used in **Europe, Africa, Asia, and some parts of the Americas**.
+
+- **T1 (North American Standard)**
+  - **1.544 Mbps** (24 B-channels + 1 framing bit).
+  - Each B-channel is **64 kbps**, but SS7 signaling is multiplexed over multiple channels.
+  - Less common for SS7 today (more for voice/data).
+
+- **E3/T3 (Higher Capacity)**
+  - **E3**: 34 Mbps (16 E1s bundled).
+  - **T3**: 44.736 Mbps (28 T1s bundled).
+  - Used for **high-capacity SS7 links** between major nodes (e.g., STPs).
+
+#### **B. Fiber Optic Cables (Modern SS7)**
+- SS7 **must** run over **fiber optics** in modern networks because:
+  - E1/T1 copper lines are **limited in distance** (~2 km for T1, ~5 km for E1 without repeaters).
+  - Fiber provides **long-distance, high-speed, and reliable** transmission.
+- **SDH/SONET** (Synchronous Digital Hierarchy) frames SS7 traffic over fiber:
+  - **SDH**: Used in Europe/Asia (STM-1: 155.52 Mbps, STM-4: 622 Mbps).
+  - **SONET**: Used in North America (OC-3: 155.52 Mb7bps, OC-12: 622 Mbps).
+
+#### **C. Wireless Backhaul (Rare for SS7)**
+- SS7 **rarely** uses wireless (e.g., microwave, satellite) because:
+  - Signaling must be **low-latency and reliable**.
+  - Wireless links introduce **jitter and packet loss**, which SS7 (a circuit-switched protocol) cannot tolerate well.
+- **Exception**: Some **remote SSPs** (e.g., rural towers) may use wireless backhaul to connect to the SS7 network.
+
+---
+
+### **2. How SS7 Traffic is Carried Over the Physical Medium**
+SS7 messages are **not sent raw** over E1/T1/fiber. Instead:
+1. **Multiplexing**:
+   - SS7 signaling is **time-division multiplexed (TDM)** into the B-channels of E1/T1.
+   - Each SS7 message is **fragmented** into smaller **Message Transfer Part (MTP) packets** (Level 2/3).
+   - These packets are then **interleaved** with voice/data traffic in the TDM frame.
+
+2. **SDH/SONET Framing**:
+   - In modern networks, SS7 is carried over **SDH/SONET containers** (e.g., **VC-3 for E1, VC-4 for E3**).
+   - The **MTP Level 1** (physical layer) ensures error-free delivery over fiber.
+
+3. **Link & Network Layer**:
+   - **MTP Level 2**: Handles **error detection/correction** (e.g., CRC checks).
+   - **MTP Level 3**: Routes SS7 messages between **Signal Transfer Points (STPs)**.
+
+---
+### **3. Visual Example: E1 Frame Structure for SS7**
+| Bit Position | Function                          | SS7 Relevance                          |
+|--------------|-----------------------------------|----------------------------------------|
+| 0            | Framing bit (F)                   | Synchronization                         |
+| 1-8          | Channel 0 (unused in SS7)         | -                                      |
+| 9-16         | Channel 1 (B-channel)             | **SS7 signaling** (if assigned)        |
+| ...          | ...                               | ...                                    |
+| 193-256      | Channel 31 (D-channel)            | **Signaling Link (SL) for MTP Level 2**|
+
+- The **D-channel (bits 193-256)** carries **MTP Level 2 signaling** (link management).
+- **B-channels (e.g., Channel 16)** may carry **SS7 user messages** (e.g., ISUP, TCAP).
+
+---
+### **4. Why Not IP? (SS7 vs. IP Networks)**
+SS7 was designed **before IP existed** and has **fundamental differences**:
+| Feature          | SS7                          | IP (e.g., Diameter, SIP)               |
+|------------------|------------------------------|----------------------------------------|
+| **Transport**    | E1/T1/SDH/SONET (TDM)        | Ethernet/IP (Packet-switched)          |
+| **Latency**      | ~10-50 ms                    | ~50-100 ms (IP overhead)               |
+| **Reliability**  | Built-in error correction     | Depends on TCP/UDP (vulnerable to loss)|
+| **Scalability**  | Fixed circuit capacity       | Flexible (MPLS, SDN)                   |
+| **Security**     | No encryption by default      | Can use TLS/IPSec                       |
+
+---
+### **5. Modern SS7: IP-Based Alternatives**
+While SS7 still uses **physical media like fiber/E1**, newer protocols are replacing it:
+- **Diameter Protocol** (for 4G/5G):
+  - Runs over **IP/Ethernet** (UDP, often encrypted with TLS).
+  - Used in **LTE’s HSS, VoLTE, and IMS**.
+- **SIP (Session Initiation Protocol)**:
+  - Used in **VoIP** (e.g., Skype, WebRTC).
+  - Runs over **IP networks** (no TDM).
+- **5G’s NFV/SDN**:
+  - SS7 is being **virtualized** (e.g., **vSS7**) but still relies on **underlying fiber/E1**.
+
+---
+### **6. Key Takeaways**
+1. **Primary Physical Media**:
+   - **E1 (2.048 Mbps)** – Most common in non-North American networks.
+   - **T1 (1.544 Mbps)** – Historically used in the U.S.
+   - **Fiber Optic (SDH/SONET)** – Always used for long-distance SS7.
+   - **E3/T3** – For high-capacity intercontinental links.
+
+2. **Not Over Wi-Fi or Cellular**:
+   - SS7 **cannot** run over **4G/5G radio links** (too unreliable for signaling).
+   - It requires **dedicated backhaul** (fiber/E1).
+
+3. **Legacy but Still Critical**:
+   - SS7 is **not going away soon** due to **roaming agreements** and **PSTN interoperability**.
+   - However, **encryption (e.g., Diameter over TLS) is being added** to secure it.
+
+---
+### **7. Example SS7 Network Topology**
+```
+[Mobile User]
+       ↓
+[BTS (Base Station)] → (Wireless) → [BSC] → (E1/Fiber) → [MSC/SGP] ←→ [SS7 Network]
+       ↑
+[SS7 Network] → [STP (Signal Transfer Point)] → [SCP (HLR/VLR)] → [Destination MSC]
+```
+- The **E1/fiber link** carries SS7 signaling between the **MSC (SSP)** and **STP/SCP**.
+- If the destination is abroad, SS7 messages traverse **international fiber cables**.
+
+---
+### **8. Tools to Inspect SS7 Over Physical Media**
+If you’re analyzing SS7 traffic, you might use:
+- **Protocol Analyzers**:
+  - **Tecore TAPS** (SS7-specific).
+  - **Wireshark** (with SS7 dissectors).
+- **Hardware**:
+  - **SS7 Tap** (passive monitoring device).
+  - **E1/T1 Analyzers** (e.g., **JDSU, Spirent**).
+
+---
+### **9. Future of SS7’s Physical Medium**
+- **Short-term**: SS7 will **coexist with Diameter/IMS** for years due to **legacy roaming**.
+- **Long-term**:
+  - **Fiber dominance** will continue (SS7 over SDH/SONET).
+  - **Encryption** (e.g., **Diameter over TLS**) will replace plaintext SS7.
+  - **5G’s cloud-native SS7** (vSS7) may reduce reliance on E1/T1.
+
+---
+### **Summary Table**
+| **Aspect**               | **Physical Medium**                          | **Protocol Layer**               |
+|--------------------------|---------------------------------------------|----------------------------------|
+| **Legacy SS7**           | E1 (2.048 Mbps), T1 (1.544 Mbps)            | MTP Level 1 (TDM)                |
+| **Modern SS7**           | Fiber (SDH/SONET), E3/T3                    | MTP Level 2/3 (Error-corrected)  |
+| **Alternative (4G/5G)**  | IP/Ethernet (Gigabit/LAN)                   | Diameter, SIP (Packet-switched)   |
 
 
 
