@@ -55,8 +55,10 @@ Interesting repos:
  - https://github.com/Borjis131/docker-open5gs
  - https://github.com/open5gs
  - OpenAPI Specification Files for 3GPP 5G Core Network: https://jdegre.github.io/parser.html
-
-
+ - https://www.makeuseof.com/someone-built-4g-lte-modem-using-esp32-with-no-sim/
+    - https://github.com/jonathanmuller/NoModem
+ - https://hackaday.com/2026/12/19/a-private-self-hosted-5g-network-on-consumer-hardware/
+  
 ## Some notes and references
 
  The terms Gy and Ro typically refer to reference points and interfaces within the Diameter protocol framework used for real-time online charging in telecommunications networks (LTE and IMS). [1, 2] 
