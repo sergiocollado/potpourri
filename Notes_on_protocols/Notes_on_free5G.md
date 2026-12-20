@@ -566,6 +566,8 @@ source ~/.bashrc
 
 ### Step 4: Install MongoDB Database
 
+Reference: https://www.mongodb.com/es/docs/manual/administration/install-community-linux/?linux-distro=ubuntu&linux-method=pkg
+
 free5GC uses MongoDB to store subscriber information.
 
 Note that modern versions of MongoDB require a CPU feature called AVX.
