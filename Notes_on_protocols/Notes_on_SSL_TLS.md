@@ -41,7 +41,6 @@ references:
 -  https://youtu.be/WfR3ZAP96mQ?list=PLIFyRwBY_4bTwRX__Zn4-letrtpSj1mzY
 -  https://youtu.be/VcV4T8cL3xw
 
-
 Usually when these 3 properties appear, we comment on: Anti-Replay and Non-repudiation:
  - **Anti-replay**: repeat a message, to maliciously try to reply the communication. This is avoided, by adding a number that indicates the message sequence. That way, anti-replay is prevented. In TLS, that sequence
 number is build in the integrity+authentification mechanism.
@@ -49,19 +48,24 @@ number is build in the integrity+authentification mechanism.
 
 (reference: https://youtu.be/26lZ-akbfrQ?list=PLIFyRwBY_4bTwRX__Zn4-letrtpSj1mzY)
 
+There three components (confidetiality, integrity and authentification) are achieved by different methods: 
+ - Confidentiality (the data si only accessible to the client and the server) is achieved by encryption
+ - Integirty (acknoledgement that the data has not been modified or tampered between the client and server communitcation) is achieved by hashing.
+ - Authentication (acknolegdgement that the cliernt and server are indeed who they claim to be) is achieved the the Public Key Infraestructure (PKI):
+
 ### SSL/TLS main components
 
-- reference: https://youtu.be/C7Y4UEBJ0Og?list=PLIFyRwBY_4bTwRX__Zn4-letrtpSj1mzY
-- reference: https://www.youtube.com/watch?v=Jefr7wFLu3M&list=PLIFyRwBY_4bTwRX__Zn4-letrtpSj1mzY&index=12
-
-- Client: initiates the SSL/TLS handshake. The client is only optionally authenticated with a certificate, it is not mandatory and the client authentification with certificates is done rarely.
-- Server: receives the SSL/TLS handshake. The server is always authenticated with a certificate. 
-- Certificate Authority (CA): CA is the entity that issues certificates, and it is trusted by the client and the server. If the client trust the CA, and the CA provides a certificate to the server, then the client trust the server. Five organization certificate most of the internet: IdentTrust (owns Let's Encrypt), DigiCert, Sectigo (Comodo), GoDaddy, GlobalSign
+ - **Client**: initiates the SSL/TLS handshake. The client is only optionally authenticated with a certificate, it is not mandatory and the client authentification with certificates is done rarely.
+ - **Server**: receives the SSL/TLS handshake. The server is always authenticated with a certificate. 
+ - **Certificate Authority (CA)**: CA is the entity that issues certificates, and it is trusted by the client and the server. If the client trust the CA, and the CA provides a certificate to the server, then the client trust the server. Five organization certificate most of the internet: IdentTrust (owns Let's Encrypt), DigiCert, Sectigo (Comodo), GoDaddy, GlobalSign
 
 For having server and client both authenticated with a certificate, mutual TLS or mTLS is used.
 
- - reference: https://w3techs.com/technologies/overview/ssl_certificate
-
+references:
+ - https://w3techs.com/technologies/overview/ssl_certificate
+ - https://youtu.be/C7Y4UEBJ0Og?list=PLIFyRwBY_4bTwRX__Zn4-letrtpSj1mzY
+ - https://www.youtube.com/watch?v=Jefr7wFLu3M&list=PLIFyRwBY_4bTwRX__Zn4-letrtpSj1mzY&index=12
+   
 ### PKI 
 
 - reference: https://www.youtube.com/watch?v=Jefr7wFLu3M&list=PLIFyRwBY_4bTwRX__Zn4-letrtpSj1mzY&index=12
