@@ -505,6 +505,7 @@ check the file with the command: `netplan get`.
 After modifying the file, apply the settings with these commands:
 
 ```
+netplan get # this will report an error in case of typos in the file
 sudo netplan try
 sudo netplan apply
 ```
