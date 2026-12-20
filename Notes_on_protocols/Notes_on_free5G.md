@@ -511,6 +511,8 @@ sudo netplan apply
 ```
 At this point, your free5GC VM should be ready with the correct hostname and a static IP address. You’re now ready to begin installing and configuring free5GC.
 
+Now, if the ip is setted correctly you can access to the virtual machine by `ssh`, it shoud be `ssh <name>@192.168.x.y`, remember if you previously were using/experimenting with other virtual machine with the same ip, your credentials may be incorrect, and then you should remove those, the command for that is: `ssh-keygen -R 192.168.x.y`
+
 Static IPs ensure your virtual network remains stable even if your host restarts or other VMs are added. This prevents connectivity issues later when testing with UERANSIM.
 
 💡 Tip: Static IPs ensure your virtual network remains stable even if your host restarts or other VMs are added. This prevents connectivity issues later when testing with UERANSIM.
