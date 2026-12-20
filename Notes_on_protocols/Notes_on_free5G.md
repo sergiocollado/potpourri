@@ -580,13 +580,50 @@ If the command shows any output, you can proceed.
 
 These commands will add the official MongoDB software repository to your system, update your package list, and install the database.
 
+Depending on your ubuntu version you will have to use one code base or other. To check your ubuntu version use the command: 
+
+```
+$ lsb_release -a  # check ubuntu version
+
+No LSB modules are available.
+Distributor ID: Ubuntu
+Description:    Ubuntu 20.04.6 LTS
+Release:        20.04
+Codename:       focal
+```
+
+Install mongo db community edition: 
+
 ```
 sudo apt install -y gnupg curl
-curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | \
-sudo gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg --dearmor
 
-echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu focal/mongodb-org/7.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
+# for Ubuntu 26.04 (Resolute)
+curl -fsSL https://pgp.mongodb.com/server-9.asc | \
+sudo gpg -o /usr/share/keyrings/mongodb-server-9.gpg --dearmor
 
+# for Ubuntu 24.04, 22.04, 20.04
+curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc | \
+sudo gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg --dearmor
+```
+Create a list file for mongo
+
+```
+# Ubuntu 26.04 (Resolute)
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-9.gpg ] https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-9.0.list
+
+# Ubuntu 24.04 (Noble)
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/8.2 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-8.2.list
+
+# Ubuntu 22.04 (Jammy)
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/8.2 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-8.2.list
+
+# Ubuntu 20.04 (Focal)
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu focal/mongodb-org/8.2 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-8.2.list
+```
+
+Reload local package database & Install the MongoDB packages
+
+```
 sudo apt update
 sudo apt install -y mongodb-org
 ```
