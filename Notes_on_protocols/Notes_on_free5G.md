@@ -574,7 +574,7 @@ Note that modern versions of MongoDB require a CPU feature called AVX.
 
 ⚠️ Warning: Note that modern versions of MongoDB require a CPU feature called AVX.
 
-First, run this command to check if your CPU supports AVX.
+First, run this command to check if your CPU supports AVX (advanced vector extensions)
 ```
 lscpu | grep avx
 ```
