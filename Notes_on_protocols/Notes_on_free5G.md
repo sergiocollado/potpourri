@@ -578,7 +578,7 @@ First, run this command to check if your CPU supports AVX (advanced vector exten
 ```
 lscpu | grep avx
 ```
-If the command shows any output, you can proceed.
+If the command shows any output, you can proceed. Otherwise, maybe this can help: https://forums.virtualbox.org/viewtopic.php?t=109776
 
 These commands will add the official MongoDB software repository to your system, update your package list, and install the database.
 
