@@ -33,21 +33,21 @@ HTTPS is HTTP that runs on top of TLS
 
 ### How SSL/TLS protects the communications?
 
-- reference: https://youtu.be/WfR3ZAP96mQ?list=PLIFyRwBY_4bTwRX__Zn4-letrtpSj1mzY
-- reference: https://youtu.be/VcV4T8cL3xw
+ - **Confidenciality**: Data is only accessible to the legit parties, it should be ineligible to not legit parties. (Encryption)
+ - **Integrity**: Data cannot be modified between legites parties. It doesn't protect tampering with the data or data modification, but provideds mechanisms of detection in case the comunications has been tampered with. (Hashing)
+ - **Authentication**: The legit parties identities are validated. (PKI - Public Key Infratestructure)
 
-- Confidenciality: Data is only accessible to the legit parties, it should be ineligible to not legit parties. (Encryption)
-- Integrity: Data cannot be modified between legites parties. It doesn't protect tampering with the data or data modification, but provideds mechanisms of detection in case the comunications has been tampered with. (Hashing)
-- Authentication: The legit parties identities are validated. (PKI - Public Key Infratestructure)
+references:
+-  https://youtu.be/WfR3ZAP96mQ?list=PLIFyRwBY_4bTwRX__Zn4-letrtpSj1mzY
+-  https://youtu.be/VcV4T8cL3xw
 
-Usually when these 3 properties appear, we comment on: Anti-Replay and Non-repudiation
 
-- reference: https://youtu.be/26lZ-akbfrQ?list=PLIFyRwBY_4bTwRX__Zn4-letrtpSj1mzY
-
-- Anti-replay: repeat a message, to maliciously try to reply the communication. This is avoided, by adding a number that indicates the message sequence. That way, anti-replay is prevented. In TLS, that sequence
+Usually when these 3 properties appear, we comment on: Anti-Replay and Non-repudiation:
+ - **Anti-replay**: repeat a message, to maliciously try to reply the communication. This is avoided, by adding a number that indicates the message sequence. That way, anti-replay is prevented. In TLS, that sequence
 number is build in the integrity+authentification mechanism.
+ - **Non-repudiation**: Repudiate is to refuse a message. Non-repudiation is a mechanism that avoids a receiver to repudiate a message. Non-repudiation is also achieved by means of integrity and authentification.
 
-- Non-repudiation: Repudiate is to refuse a message. Non-repudiation is a mechanism that avoids a receiver to repudiate a message. Non-repudiation is also achieved by means of integrity and authentification.
+(reference: https://youtu.be/26lZ-akbfrQ?list=PLIFyRwBY_4bTwRX__Zn4-letrtpSj1mzY)
 
 ### SSL/TLS main components
 
