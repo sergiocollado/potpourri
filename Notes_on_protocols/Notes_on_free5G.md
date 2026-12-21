@@ -578,7 +578,7 @@ First, run this command to check if your CPU supports AVX (advanced vector exten
 ```
 lscpu | grep avx
 ```
-If the command shows any output, you can proceed. Otherwise, maybe this can help: https://forums.virtualbox.org/viewtopic.php?t=109776 -- but it is terrible error prone, this caused my bitlocker to go nuts, other option is downgrade mongodb to version 4.4 that doesn't requiere avx. 
+If the command shows any output, you can proceed. Otherwise, maybe this can help: https://forums.virtualbox.org/viewtopic.php?t=109776 -- but it is terrible error prone, this caused my bitlocker to go nuts, other option is downgrade mongodb to version 4.4 that doesn't requiere avx, use as reference: https://en.ubunlog.com/mongodb-4-4-installation-lts-versions-of-ubuntu/
 
 These commands will add the official MongoDB software repository to your system, update your package list, and install the database.
 
