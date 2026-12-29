@@ -842,9 +842,12 @@ It will start with someting like:
 2026-12-29T20:37:57.983779468Z [INFO][category:FTPServer][component:Billing] Starting...
 ```
 
-Open your web browser from your host machine, and connect to Webconsole at `http://192.168.56.101:5000` (opens in a new tab). 
+Open your web browser from your host machine, and connect to Webconsole at `http://192.168.x.y:5000` (opens in a new tab). 
 
 (Default username: admin, password: free5gc)
+
+![free5gc_webconsole](https://github.com/sergiocollado/potpourri/blob/master/Notes_on_protocols/Images_mobile_communication/free5gc_webconsole.png)
+![free5gc_webconsle_2](https://github.com/sergiocollado/potpourri/blob/master/Notes_on_protocols/Images_mobile_communication/free5gc_webconsole_2.png)
 
 💡Tip: The Webconsole provides an easy way to view and manage subscriber (UE) information without manually editing configuration files.
 
