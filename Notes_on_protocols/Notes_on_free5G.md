@@ -675,6 +675,26 @@ sudo service mongod status
 
 You should see active (running) in the status output, which confirms a successful installation.
 
+You can check the mongod version with ` mongod --version`:
+
+```
+free5gc@free5gc:~$ mongod --version
+db version v4.4.32
+Build Info: {
+    "version": "4.4.32",
+    "gitVersion": "707cf3fdc15c2704d8740b5d0c7e711e880272d0",
+    "openSSLVersion": "OpenSSL 1.1.1f  31 Mar 2020",
+    "modules": [],
+    "allocator": "tcmalloc",
+    "environment": {
+        "distmod": "ubuntu2004",
+        "distarch": "x86_64",
+        "target_arch": "x86_64"
+    }
+}
+```
+
+
 ### Step 5: Install Build Dependencies
 
 Finally, before you can compile free5GC itself, you need to install several C/C++ libraries and development tools. These packages are required for building the low-level user-plane components that handle network traffic.
