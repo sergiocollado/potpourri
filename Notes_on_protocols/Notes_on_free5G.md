@@ -809,7 +809,7 @@ To manage subscriber data, such as adding or modifying users, you will need to b
 
 First, install Node.js using the following commands:
 ```
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash - 
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -sudo apt install -y nodejs
 sudo apt update
 sudo apt install -y nodejs
 corepack enable
