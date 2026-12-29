@@ -494,7 +494,7 @@ network:
     enp0s3:
       dhcp4: true
     enp0s8:
-      dhcp4: no
+      dhcp4: false
       addresses: [192.168.56.101/24]
   version: 2
 ```
