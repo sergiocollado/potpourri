@@ -603,7 +603,7 @@ Codename:       focal
 
 or with the command: ` cat /etc/os-release`, for example:
 
-````bash
+```bash
 free5gc@free5gc:~$ cat /etc/os-release
 NAME="Ubuntu"
 VERSION="20.04.6 LTS (Focal Fossa)"
