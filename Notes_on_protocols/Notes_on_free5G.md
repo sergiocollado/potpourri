@@ -794,6 +794,15 @@ Now, you can use the following command to run free5GC :
 ```
 ./run.sh
 ```
+you should get an output like: 
+
+```bash
+2026-12-29T20:22:13.274361200Z [INFO][category:FTP][component:CHF] Starting...
+2026-12-29T20:22:20.597615288Z [INFO][UPF][PFCP][LAddr:127.0.0.8:8805] handleHeartbeatRequest
+2026-12-29T20:22:30.622209193Z [INFO][UPF][PFCP][LAddr:127.0.0.8:8805] handleHeartbeatRequest
+2026-12-29T20:22:40.623677424Z [INFO][UPF][PFCP][LAddr:127.0.0.8:8805] handleHeartbeatRequest
+```
+
 ### Step 4: Build and Launch the Webconsole
 
 To manage subscriber data, such as adding or modifying users, you will need to build and run the free5GC Webconsole, which provides a graphical user interface for these tasks.
