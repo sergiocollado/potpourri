@@ -820,11 +820,29 @@ cd ~/free5gc
 make webconsole
 ```
 Start the Webconsole with the following command:
-```
+```bash
 cd ~/free5gc/webconsole
 ./bin/webconsole
 ```
-Open your web browser from your host machine, and connect to Webconsole at http://192.168.56.101:5000(opens in a new tab). 
+It will start with someting like: 
+
+```bash
+2026-12-29T20:37:57.706086544Z [INFO][WEBUI][Init] Create tenant: admin
+2026-12-29T20:37:57.709373796Z [INFO][WEBUI][Init] Create user: admin
+2026-12-29T20:37:57.794912057Z [INFO][WEBUI][Main] OAuth2 setting receive from NRF: true
+2026-12-29T20:37:57.808221704Z [INFO][WEBUI][Init] Webconsole-AF Registration to NRF success
+2026-12-29T20:37:57.964378119Z [INFO][WEBUI][Consumer] GetTokenCtx: NRF nnrf-disc
+2026-12-29T20:37:57.976985832Z [INFO][WEBUI][Consumer] GetTokenCtx: NRF nnrf-disc
+2026-12-29T20:37:57.982486721Z [INFO][WEBUI][BillingLog] Open BillingServer on /tmp/webconsole
+2026-12-29T20:37:57.982498072Z [INFO][WEBUI][BillingLog] Use tls: cert/chf.pem, cert/chf.key
+2026-12-29T20:37:57.983208867Z [INFO][WEBUI][BillingLog] Billing server started
+2026-12-29T20:37:57.983221991Z [INFO][WEBUI][Main] wait all routine stopped
+2026-12-29T20:37:57.983227624Z [INFO][WEBUI][Main] Http server listening on 0.0.0.0:5000
+2026-12-29T20:37:57.983601423Z [INFO][address:127.0.0.1:2121][category:FTPServer][component:Billing] Listening...
+2026-12-29T20:37:57.983779468Z [INFO][category:FTPServer][component:Billing] Starting...
+```
+
+Open your web browser from your host machine, and connect to Webconsole at `http://192.168.56.101:5000` (opens in a new tab). 
 
 (Default username: admin, password: free5gc)
 
