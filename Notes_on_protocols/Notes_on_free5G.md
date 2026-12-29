@@ -1257,7 +1257,9 @@ This blueprint is a machine-readable file that precisely defines every aspect of
 
 reference: 
  - https://www.3gpp.org/technologies/openapis-for-the-service-based-architecture
+ - https://www.3gpp.org/news-events/partner-news/openapis-for-the-service-based-architecture
  - https://forge.3gpp.org/rep/all/5G_APIs
+ - https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=3341
 
 
 #### API endpoints
