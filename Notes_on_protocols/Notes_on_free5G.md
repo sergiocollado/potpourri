@@ -772,6 +772,19 @@ cd gtp5g
 make
 sudo make install
 ```
+
+for example: 
+```bash
+free5gc@free5gc:~/gtp5g$ sudo make install
+cp gtp5g.ko /lib/modules/5.4.0-216-generic/kernel/drivers/net
+modprobe udp_tunnel
+/sbin/depmod -a
+modprobe gtp5g
+echo "udp_tunnel" > /etc/modules-load.d/gtp5g.conf
+echo "gtp5g" >> /etc/modules-load.d/gtp5g.conf
+```
+
+
 Then, build the UPF using the following command (you may skip this step if you built all NFs earlier):
 ```
 cd ~/free5gc
