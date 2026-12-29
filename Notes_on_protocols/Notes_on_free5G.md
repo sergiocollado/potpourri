@@ -601,6 +601,8 @@ Release:        20.04
 Codename:       focal
 ```
 
+or with the command: ` cat /etc/os-release`
+
 Install mongo db community edition: 
 
 ```
