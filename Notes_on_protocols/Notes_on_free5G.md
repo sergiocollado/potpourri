@@ -625,14 +625,8 @@ Install mongo db community edition:
 sudo apt install -y gnupg curl
 
 # for instaling mongo 4.4 - reference: https://en.ubunlog.com/mongodb-4-4-installation-lts-versions-of-ubuntu/
-wget -qO - https://www.mongodb.org/static/pgp/server-4.4.asc | sudo apt-key add -
-# for ubuntu focus:
-echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu focal/mongodb-org/4.4 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.4.list
-
-# or for installing mongodb 4.4 in ufuntu focus fosa
-curl -fsSL  https://www.mongodb.org/static/pgp/server-4.4.asc | \
-sudo gpg -o /usr/share/keyrings/mongodb-server-4.4.gpd --dearmor
-
+curl -fsSL https://www.mongodb.org/static/pgp/server-4.4.asc | sudo gpg --yes -o /usr/share/keyrings/mongodb-server-4.4.gpg --dearmor
+ 
 # for Ubuntu 26.04 (Resolute)
 curl -fsSL https://pgp.mongodb.com/server-9.asc | \
 sudo gpg -o /usr/share/keyrings/mongodb-server-9.gpg --dearmor
@@ -645,7 +639,7 @@ Create a list file for mongo
 
 ```
 # for mongodb 4.4 in Focus Fossa ubuntu:
-echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-4-4.gpg ] https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/4.4 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.4.list
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-4.4.gpg ] https://repo.mongodb.org/apt/ubuntu focal/mongodb-org/4.4 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.4.list
 
 # Ubuntu 26.04 (Resolute)
 echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-9.gpg ] https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-9.0.list
