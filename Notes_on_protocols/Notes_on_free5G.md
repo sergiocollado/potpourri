@@ -1,5 +1,5 @@
 
-# Notes onf free5G
+# Notes on free5G
 
 Notes from: https://training.linuxfoundation.org/training/introduction-to-free5gc-lfs114/
 
